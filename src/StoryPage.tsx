@@ -1,21 +1,52 @@
 import { useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { openRpg } from './navigation';
 import { figmaAssets, PortfolioBanner, PortfolioFooter, PortfolioHeader } from './PortfolioChrome';
 import './story.css';
 
 type Box = readonly [number, number, number, number];
 
-const projects = [
+type DesktopCard = {
+  offset: number;
+  height: number;
+  boxes: readonly [Box, Box, Box];
+  tagsBox: Box;
+  tagSpacing: number;
+  preview: Box;
+  detail: Box;
+  detailMask?: { box: Box; sample: readonly [number, number] };
+  update?: Box;
+};
+
+type Quest = {
+  number: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  tags?: readonly string[];
+  desktop?: DesktopCard;
+  preview?: { kind: 'historical-video' } | { kind: 'image'; file: string; box: Box };
+  destination?: '#rpg';
+  update?: string;
+};
+
+const projects: readonly Quest[] = [
   {
     number: '01',
     title: '英単語学習 × リズムRPG',
     subtitle: 'ゲーム感覚で楽しく学べる英単語学習システム',
     description: '音楽のリズムに合わせて英単語を入力し、モンスターと戦う学習ゲームです。\u2028 英語学習に「リズム」と「RPG」の要素を組み合わせ、楽しみながら継続できる学習体験を目指しました。',
     tags: ['Unity', 'C#', 'MySQL', 'UI/UX'],
-    boxes: [[787, 68, 532, 56], [787, 149, 335, 36], [668, 216, 651, 110]],
-    tagsBox: [681, 362, 765, 34],
-    preview: [86, 70, 523, 387],
-    detail: [1038, 428, 287, 61],
+    preview: { kind: 'historical-video' },
+    destination: '#rpg',
+    update: '現在は純RPGに変更されています。',
+    desktop: {
+      offset: 0, height: 532,
+      boxes: [[787,68,532,56], [787,149,335,36], [668,216,651,110]],
+      tagsBox: [681,362,765,34], tagSpacing: 162,
+      preview: [86,70,523,387], detail: [1038,428,287,61],
+      update: [680, 434, 330, 48],
+    },
   },
   {
     number: '02',
@@ -23,11 +54,14 @@ const projects = [
     subtitle: '学生の出欠情報を一元管理するWebシステム',
     description: '学生の出席・欠席・遅刻・早退を登録・管理できるシステムです。\u2028 出席率の自動集計や学生情報の管理など、学校業務の効率化を意識して設計しました。',
     tags: ['Java', 'SQL', 'HTML/CSS', 'JavaScript'],
-    boxes: [[188, 587, 532, 56], [188, 668, 335, 36], [69, 735, 651, 110]],
-    tagsBox: [82, 881, 765, 34],
-    preview: [777, 604, 542, 384],
-    detail: [69, 958, 287, 59],
-    image: { file: 'story-attendance-system.png', box: [-58, -36, 600, 456] },
+    preview: { kind: 'image', file: 'story-attendance-system.png', box: [-58, -36, 600, 456] },
+    desktop: {
+      offset: 532, height: 528,
+      boxes: [[188,55,532,56], [188,136,335,36], [69,203,651,110]],
+      tagsBox: [82,349,765,34], tagSpacing: 162,
+      preview: [777,72,542,384], detail: [69,426,287,59],
+      detailMask: { box: [53, 407, 319, 88], sample: [382, 939] },
+    },
   },
   {
     number: '03',
@@ -35,13 +69,26 @@ const projects = [
     subtitle: 'デザインからコーディングまで行ったWebサイト',
     description: 'デザインからコーディングまで一貫して制作したポートフォリオサイトです。\u2028 FigmaでUIをデザインをWeb上に実装しました。',
     tags: ['Figma', 'UI/UX'],
-    boxes: [[744, 1103, 532, 56], [744, 1187, 335, 36], [745, 1253, 575, 110]],
-    tagsBox: [757, 1397, 288, 34],
-    preview: [202, 1131, 478, 368],
-    detail: [1041, 1462, 278, 61],
-    image: { file: 'story-portfolio-preview.png', box: [-163, -57, 804, 468] },
+    preview: { kind: 'image', file: 'story-portfolio-preview.png', box: [-163, -57, 804, 468] },
+    desktop: {
+      offset: 1060, height: 512,
+      boxes: [[744,43,532,56], [744,127,335,36], [745,193,575,110]],
+      tagsBox: [757,337,288,34], tagSpacing: 144,
+      preview: [202,71,478,368], detail: [1041,402,278,61],
+      detailMask: { box: [1026, 390, 318, 87], sample: [383, 940] },
+    },
   },
-] as const;
+  {
+    number: '04',
+    title: '個人開発｜就職活動管理アプリ',
+    description: '就職活動の情報を整理するために制作した個人開発のWebアプリです。',
+  },
+  {
+    number: '05',
+    title: '職務経験｜デジタルコンテンツ制作・販売',
+    description: '中国のIT企業で、デジタルコンテンツの制作・販売に携わりました。また、業務で使用する画像合成ツールの制作にも取り組みました。',
+  },
+];
 
 function box([left, top, width, height]: Box) {
   const px = (value: number) => `calc(${value} * var(--art-unit))`;
@@ -83,45 +130,74 @@ function HistoricalVideo() {
   );
 }
 
+function QuestCard({ project }: { project: Quest }) {
+  const { desktop, preview } = project;
+  const [firstLine, secondLine] = project.description.split('\u2028');
+
+  return (
+    <article
+      className={desktop ? 'story-project story-project--figma' : 'story-project story-project--flow'}
+      style={desktop && {
+        '--quest-height': desktop.height,
+        '--quest-offset': desktop.offset,
+        '--quest-tag-spacing': desktop.tagSpacing,
+      } as CSSProperties}
+    >
+      <h2 className="story-project__title" style={desktop && box(desktop.boxes[0])}>
+        <span className="story-project__number">{project.number} </span>{project.title}
+      </h2>
+      {project.subtitle && (
+        <p className="story-project__subtitle" style={desktop && box(desktop.boxes[1])}>{project.subtitle}</p>
+      )}
+      {preview && (
+        <div className="story-preview" style={desktop && box(desktop.preview)}>
+          {preview.kind === 'image'
+            ? <img src={figmaAssets + preview.file} style={box(preview.box)} alt={project.title} />
+            : <HistoricalVideo />}
+        </div>
+      )}
+      <p className="story-project__description" style={desktop && box(desktop.boxes[2])}>
+        {firstLine}{secondLine && <><br />{secondLine}</>}
+      </p>
+      {Boolean(project.tags?.length) && (
+        <ul className="story-project__tags" style={desktop && box(desktop.tagsBox)}>
+          {project.tags?.map(tag => <li key={tag}>{tag}</li>)}
+        </ul>
+      )}
+      {project.update && (
+        <p className="story-project__update" style={desktop?.update && box(desktop.update)}>{project.update}</p>
+      )}
+      {project.destination ? (
+        <a className="story-project__detail" style={desktop && box(desktop.detail)} href={project.destination} onClick={openRpg}>
+          <span>詳細を見る</span>
+        </a>
+      ) : null}
+      {desktop?.detailMask && (
+        <div
+          className="story-project__detail-mask"
+          aria-hidden="true"
+          style={{
+            ...box(desktop.detailMask.box),
+            backgroundPosition: desktop.detailMask.sample.map(value => `calc(${-value} * var(--art-unit))`).join(' '),
+          }}
+        />
+      )}
+    </article>
+  );
+}
+
 export function StoryPage() {
   return (
     <div className="character-page story-page">
       <PortfolioHeader current="#story" />
       <PortfolioBanner />
-      <main className="story-art" aria-label="作品の記録">
-        <h1 className="story-heading">作品の記録</h1>
+      <main className="story-art" aria-labelledby="story-heading">
+        <h1 className="story-heading" id="story-heading">作品の記録</h1>
         <img className="story-art__background" src={figmaAssets + 'story-project-cards-background.png'} alt="" />
-        {projects.map(project => {
-          const [firstLine, secondLine] = project.description.split('\u2028');
-          return (
-          <article className="story-project" key={project.number}>
-            <h2 className="story-project__title" style={box(project.boxes[0])}>
-              <span className="story-project__number">{project.number} </span>{project.title}
-            </h2>
-            <p className="story-project__subtitle" style={box(project.boxes[1])}>{project.subtitle}</p>
-            <div className="story-preview" style={box(project.preview)}>
-              {'image' in project
-                ? <img src={figmaAssets + project.image.file} style={box(project.image.box)} alt={project.title} />
-                : <HistoricalVideo />}
-            </div>
-            <p className="story-project__description" style={box(project.boxes[2])}>{firstLine}<br />{secondLine}</p>
-            <ul className="story-project__tags" style={box(project.tagsBox)}>
-              {project.tags.map(tag => <li key={tag}>{tag}</li>)}
-            </ul>
-            {project.number === '01' && <p className="story-project__update">現在は純RPGに変更されています。</p>}
-            {project.number === '01' ? (
-              <a className="story-project__detail" style={box(project.detail)} href="#rpg" onClick={openRpg}>
-                <span>詳細を見る</span>
-              </a>
-            ) : (
-              <button className="story-project__detail" style={box(project.detail)} type="button" disabled>
-                <span>詳細を見る</span><small>準備中</small>
-              </button>
-            )}
-          </article>
-          );
-        })}
-        <p className="story-in-progress">まだまだ制作中…！</p>
+        {projects.map(project => <QuestCard key={project.number} project={project} />)}
+        <div className="story-closing">
+          <p className="story-in-progress">まだまだ制作中…！</p>
+        </div>
       </main>
       <PortfolioFooter />
     </div>
