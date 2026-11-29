@@ -84,7 +84,7 @@ export function CharacterPage() {
 
         <section className="character-works">
           <h2 className="character-section-title">WORKS</h2>
-          <button type="button" disabled className="character-works__status">準備中</button>
+          <a className="character-works__link" href="#story">クエスト一覧を見る</a>
         </section>
       </main>
 

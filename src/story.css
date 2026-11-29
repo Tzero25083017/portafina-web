@@ -68,27 +68,43 @@
   overflow: hidden;
 }
 
-.story-preview img,
-.story-preview video {
+.story-preview img {
   position: absolute;
   display: block;
   object-fit: cover;
 }
 
-.story-video-bar {
+.story-video {
   position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px;
-  color: #fff;
-  background: rgb(0 0 0 / 78%);
+  margin: 0;
   font-size: clamp(13px, calc(15 * var(--art-unit)), 15px);
 }
 
-.story-video-bar button {
+.story-video__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.story-video__opening {
+  position: absolute;
+  inset: 7.35% 5.28% 8.24% 6.13%;
+  overflow: hidden;
+  clip-path: polygon(2% 0, 98% 0, 100% 3%, 100% 97%, 98% 100%, 2% 100%, 0 97%, 0 3%);
+}
+
+.story-video__opening video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-video__control {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   min-height: 32px;
   border: 1px solid #ddd;
   padding-inline: 10px;
@@ -96,6 +112,17 @@
   background: #202020;
   font: inherit;
   cursor: pointer;
+}
+
+.story-video__control--pause {
+  top: calc(100% + 2px);
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.story-video figcaption {
+  padding: 5px 0 0;
 }
 
 .story-video-error {
@@ -276,23 +303,34 @@
     line-height: 1.5;
   }
 
-  .story-preview img,
-  .story-preview video {
+  .story-preview img {
     position: static;
     width: 100% !important;
     height: auto !important;
   }
 
-  .story-video-bar {
-    position: static;
+  .story-video {
+    position: relative;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
   }
 
-  .story-video-bar button {
+  .story-video__frame {
+    height: auto;
+    aspect-ratio: 587 / 449;
+    background: url('/assets/figma/story-project-cards-background.png') 6.5594% 3.0726% / 237.6491% 418.931% no-repeat;
+  }
+
+  .story-video__control,
+  .story-video figcaption {
     min-height: 44px;
+    box-sizing: border-box;
   }
 
-  .story-video-error {
-    position: static;
+  .story-video figcaption {
+    align-content: center;
+    padding-top: 0;
   }
 
   .story-project__tags {

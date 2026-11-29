@@ -44,7 +44,7 @@ const projects: readonly Quest[] = [
       offset: 0, height: 532,
       boxes: [[787,68,532,56], [787,149,335,36], [668,216,651,110]],
       tagsBox: [681,362,765,34], tagSpacing: 162,
-      preview: [86,70,523,387], detail: [1038,428,287,61],
+      preview: [53,44,587,449], detail: [1038,428,287,61],
       update: [680, 434, 330, 48],
     },
   },
@@ -95,8 +95,9 @@ function box([left, top, width, height]: Box) {
   return { left: px(left), top: px(top), width: px(width), height: px(height) };
 }
 
-function HistoricalVideo() {
+function HistoricalVideo({ layout }: { layout?: Box }) {
   const video = useRef<HTMLVideoElement>(null);
+  const started = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const source = import.meta.env.BASE_URL + 'assets/video/' + encodeURIComponent('5月30日_1.mp4');
@@ -106,6 +107,10 @@ function HistoricalVideo() {
     if (!media) return;
     if (media.paused) {
       try {
+        if (!started.current) {
+          started.current = true;
+          if (media.readyState > 0) media.currentTime = 0;
+        }
         await media.play();
         setFailed(false);
       } catch {
@@ -117,16 +122,25 @@ function HistoricalVideo() {
   }
 
   return (
-    <>
-      <video ref={video} style={box([-92, 7, 719, 388])} src={source} playsInline preload="metadata"
-        aria-label="開発初期の映像" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)} onError={() => setFailed(true)} />
-      <div className="story-video-bar">
-        <span>開発初期の映像</span>
-        <button type="button" onClick={togglePlayback}>{playing ? '一時停止' : '再生'}</button>
+    <figure className="story-video" style={layout && box(layout)}>
+      <div className="story-video__frame">
+        <div className="story-video__opening">
+          <video ref={video} src={source} playsInline preload="auto" aria-label="開発初期の映像"
+            onLoadedMetadata={({ currentTarget }) => {
+              if (!started.current && currentTarget.duration > 5) currentTarget.currentTime = 5;
+            }}
+            onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+            onEnded={() => setPlaying(false)} onError={() => setFailed(true)} />
+          {failed && <p className="story-video-error" role="status">映像を再生できませんでした。</p>}
+        </div>
+        <button
+          className={playing ? 'story-video__control story-video__control--pause' : 'story-video__control'}
+          type="button"
+          onClick={togglePlayback}
+        >{playing ? '一時停止' : '再生'}</button>
       </div>
-      {failed && <p className="story-video-error" role="status">映像を再生できませんでした。</p>}
-    </>
+      <figcaption>開発初期の映像</figcaption>
+    </figure>
   );
 }
 
@@ -149,13 +163,12 @@ function QuestCard({ project }: { project: Quest }) {
       {project.subtitle && (
         <p className="story-project__subtitle" style={desktop && box(desktop.boxes[1])}>{project.subtitle}</p>
       )}
-      {preview && (
+      {preview?.kind === 'image' && (
         <div className="story-preview" style={desktop && box(desktop.preview)}>
-          {preview.kind === 'image'
-            ? <img src={figmaAssets + preview.file} style={box(preview.box)} alt={project.title} />
-            : <HistoricalVideo />}
+          <img src={figmaAssets + preview.file} style={box(preview.box)} alt={project.title} />
         </div>
       )}
+      {preview?.kind === 'historical-video' && <HistoricalVideo layout={desktop?.preview} />}
       <p className="story-project__description" style={desktop && box(desktop.boxes[2])}>
         {firstLine}{secondLine && <><br />{secondLine}</>}
       </p>
