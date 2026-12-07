@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>冒険の記録 | Portafina</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="Portafina ホーム">Portafina</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニュー">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="メインメニュー">
+        <a href="index.html"><span lang="en">HOME</span><small>ホーム</small></a>
+        <a href="about.html"><span lang="en">ABOUT</span><small>自己紹介</small></a>
+        <a href="works.html" aria-current="page"><span lang="en">WORKS</span><small>冒険の記録</small></a>
+        <a href="contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a>
+      </nav>
+    </div>
+  </header>
+  <div class="town" aria-hidden="true"></div>
+  <main class="shell content">
+    <div class="page-title"><h1 lang="en">WORKS</h1><p>― 冒険の記録 ―</p></div>
+    <div class="quests">
+      <!-- 新しい作品は article をコピーし、ID と番号を変更。必要な項目だけ残す。 -->
+      <article class="quest" id="quest-01">
+        <header><span class="quest-flag" lang="en">QUEST 01</span><h2>英単語学習 × リズムRPG</h2></header>
+        <div class="quest-body with-preview">
+          <figure>
+        <div>
+          <div>
+            <video id="project-video" src="assets/videos/5%E6%9C%8830%E6%97%A5_1.mp4" playsinline preload="auto" aria-label="開発初期の映像"></video>
+            <p id="project-video-status" role="status" hidden>映像を再生できませんでした。</p>
+          </div>
+          <button class="button" id="project-video-control" type="button" aria-controls="project-video">再生</button>
+        </div>
+        <figcaption>開発初期の映像</figcaption>
+      </figure>
+          <div>
+            <p class="quest-subtitle">ゲーム感覚で楽しく学べる英単語学習システム</p>
+            <p>音楽のリズムに合わせて英単語を入力し、モンスターと戦う学習ゲームです。<br> 英語学習に「リズム」と「RPG」の要素を組み合わせ、楽しみながら継続できる学習体験を目指しました。</p>
+            <ul class="tags"><li>Unity</li>
+        <li>C#</li>
+        <li>MySQL</li>
+        <li>UI/UX</li></ul>
+            <p>現在は純RPGに変更されています。</p><a class="button" id="rpg-detail-link" href="rpg.html">詳細を見る →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="quest" id="quest-02">
+        <header><span class="quest-flag" lang="en">QUEST 02</span><h2>クラス出欠管理システム</h2></header>
+        <div class="quest-body with-preview">
+          <figure><img src="assets/images/story-attendance-system.png" alt="クラス出欠管理システム" loading="eager"></figure>
+          <div>
+            <p class="quest-subtitle">学生の出欠情報を一元管理するWebシステム</p>
+            <p>学生の出席・欠席・遅刻・早退を登録・管理できるシステムです。<br> 出席率の自動集計や学生情報の管理など、学校業務の効率化を意識して設計しました。</p>
+            <ul class="tags"><li>Java</li>
+        <li>SQL</li>
+        <li>HTML/CSS</li>
+        <li>JavaScript</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="quest" id="quest-03">
+        <header><span class="quest-flag" lang="en">QUEST 03</span><h2>ポートフォリオ制作</h2></header>
+        <div class="quest-body with-preview">
+          <figure><img src="assets/images/story-portfolio-preview.png" alt="ポートフォリオ制作" loading="eager"></figure>
+          <div>
+            <p class="quest-subtitle">デザインからコーディングまで行ったWebサイト</p>
+            <p>デザインからコーディングまで一貫して制作したポートフォリオサイトです。<br> FigmaでUIをデザインをWeb上に実装しました。</p>
+            <ul class="tags"><li>Figma</li>
+        <li>UI/UX</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="quest" id="quest-04">
+        <div>
+          <header><span class="quest-flag" lang="en">QUEST 04</span><h2>個人開発｜就職活動管理アプリ</h2></header>
+          <p>就職活動の情報を整理するために制作した個人開発のWebアプリです。</p>
+          <a class="button" href="job-tracker.html" data-works-detail>詳細を見る →</a>
+        </div>
+        <figure class="quest-04-preview">
+          <a href="assets/images/quest-04-redacted.png" data-photo><img src="assets/images/quest-04-redacted.png" width="1280" height="2774" alt="就活管理Webアプリの企業一覧画面" loading="lazy"></a>
+        </figure>
+      </article>
+
+      <article class="quest" id="quest-05">
+        <header><span class="quest-flag" lang="en">QUEST 05</span><h2>職務経験｜デジタルコンテンツ制作・販売</h2></header>
+        <div class="quest-body">
+          <div>
+            <p>中国のIT企業で、デジタルコンテンツの制作・販売に携わりました。また、業務で使用する画像合成ツールの制作にも取り組みました。</p>
+            <a class="button" href="experience.html" data-works-detail>詳細を見る →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <dialog id="photo-viewer" aria-label="写真の拡大表示">
+      <form method="dialog"><button class="button">閉じる</button></form>
+      <img alt="">
+    </dialog>
+    <p class="closing">まだまだ制作中…！</p>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="index.html">Portafina</a>
+      <small>©2025 Tz</small>
+      <a href="support.html">SUPPORT / 技術サポート</a>
+    </div>
+  </footer>
+</body>
+</html>
